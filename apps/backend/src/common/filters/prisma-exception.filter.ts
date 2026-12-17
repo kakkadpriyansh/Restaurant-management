@@ -6,6 +6,7 @@ import {
   ExceptionFilter,
   HttpException,
   InternalServerErrorException,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
@@ -19,6 +20,8 @@ import type { Response } from 'express';
 // them, with a couple of fields worded specifically for a clearer message.
 @Catch(Prisma.PrismaClientKnownRequestError, Prisma.PrismaClientValidationError)
 export class PrismaExceptionFilter implements ExceptionFilter {
+  private readonly logger = new Logger(PrismaExceptionFilter.name);
+
   catch(exception: unknown, host: ArgumentsHost) {
     const response = host.switchToHttp().getResponse<Response>();
     const httpException = this.toHttpException(exception);
@@ -46,6 +49,11 @@ export class PrismaExceptionFilter implements ExceptionFilter {
             'This action references something that does not exist or was already removed.',
           );
         default:
+          // The client gets a generic message, so the cause must reach the log.
+          this.logger.error(
+            `Unhandled database error ${exception.code}: ${exception.message}`,
+            exception.stack,
+          );
           return new InternalServerErrorException(
             'Something went wrong. Please try again.',
           );
