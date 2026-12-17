@@ -24,7 +24,7 @@ If applicable — especially for anything visual, or a server-side error
 
 **Environment**
 - OrderRestro version:
-- Install method: Docker / Debian package / CasaOS / TrueNAS / Android / Windows / local dev
+- Install method: Android / Windows / local dev
 - Browser or device (if a frontend or app bug):
 - Server OS and Postgres version (if not the bundled one):
 

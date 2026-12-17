@@ -36,7 +36,7 @@ jobs:
     steps:
       # A documentation-only pull request is one where EVERY changed file is Markdown, a licence/citation file or a
       # GitHub issue template. Everything else counts as code, including docs/examples/*.csv (a unit test reads
-      # them), workflow files, lockfiles, Dockerfiles and shared packages. Anything unexpected means "code".
+      # them), workflow files, lockfiles and shared packages. Anything unexpected means "code".
       - id: filter
         env:
           GH_TOKEN: ${{ github.token }}
@@ -98,7 +98,7 @@ jobs:
           node apps/backend/scripts/check-runtime-deps.cjs
       # Next.js keeps its incremental compiler and image cache here. Every run restores it; only master saves it,
       # so pull requests read master's cache without each push writing another 100+ MB copy that would crowd out
-      # the Docker build caches in the repository's shared cache quota. The key changes with the lockfile and the
+      # other caches in the repository's shared cache quota. The key changes with the lockfile and the
       # web sources; a miss falls back to the newest cache for the same lockfile, which Next.js revalidates itself.
       - name: Restore Next.js build cache
         id: next-cache
@@ -189,7 +189,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - run: node --test mobile/www/pos/lib/*.test.mjs updater/*.test.mjs
+      - run: node --test mobile/www/pos/lib/*.test.mjs
       # Real-IndexedDB regressions (numbering counters, retry-safe stock, backups) run in the runner's Chrome.
       - name: Real IndexedDB tests (headless Chrome)
         run: |

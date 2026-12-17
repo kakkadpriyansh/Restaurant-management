@@ -66,31 +66,11 @@ Read, in this order:
 
 ## Development setup
 
-**Prerequisites:** Node.js 22+, [pnpm](https://pnpm.io), Docker (for
-Postgres, or the whole stack), and a Postgres instance if not using
-Docker for it.
-
-### Option A — full stack via Docker
-
-```bash
-git clone https://github.com/Raktim94/nodedr-restaurant-pos.git
-cd nodedr-restaurant-pos
-cp .env.example .env                 # edit JWT_SECRET / POSTGRES_PASSWORD for anything beyond local dev
-docker compose up -d --build
-docker exec nodedr-restaurant-backend npx ts-node prisma/seed.ts   # first run only — demo data + login
-```
-
-Open <http://localhost:1995> and sign in with `owner@demo.local` /
-`Password123!` (seeded demo account — never use this in a real
-deployment). The backend API and Swagger docs (`/api/docs`) are reachable
-only through the web app's `/api` proxy, matching `nodedr-pos`'s pattern —
-they are not published directly to the host.
-
-### Option B — local dev (apps run on the host, Postgres in Docker)
+**Prerequisites:** Node.js 22+, [pnpm](https://pnpm.io) and a
+PostgreSQL database.
 
 ```bash
 pnpm install
-docker compose up -d postgres                               # just the DB
 cp apps/backend/.env.example apps/backend/.env               # point DATABASE_URL at your Postgres
 pnpm --filter @nodedr-restaurant/types build
 (cd apps/backend && pnpm exec prisma migrate dev && pnpm exec prisma db seed)
@@ -109,7 +89,7 @@ CI is [`.github/workflows/ci.yml`](.github/workflows/ci.yml). It runs on every
 pull request and on pushes to `master`: dependency audit, shared-types build,
 Prisma migrate + seed, typecheck, lint (never autofixes), backend unit and
 e2e tests, a backend build with a runtime-dependency check, web unit tests and
-build, and the mobile/updater tests. A PR must be green there. Run `lint`,
+build, and the mobile tests. A PR must be green there. Run `lint`,
 `typecheck` and `build` locally first to save a round trip.
 
 ## Project structure
@@ -118,7 +98,6 @@ build, and the mobile/updater tests. A PR must be green there. Run `lint`,
 apps/backend    NestJS API — REST (/api/v1), Swagger at /api/docs, Socket.IO gateways
 apps/web        Next.js — back-office, POS, KDS, public QR-ordering site
 packages/types  Shared Zod schemas / TS types (DTOs) used by both apps
-docker/         Container assets
 docs/           Screenshots and supplementary docs
 ```
 
@@ -348,7 +327,7 @@ Open an issue with:
 
 - What you expected vs. what happened.
 - Repro steps (exact — "click X, then Y" beats "sometimes breaks").
-- Whether it's Docker or local dev, and your Node/pnpm/Postgres versions.
+- Your Node/pnpm/Postgres versions.
 - Logs/screenshots if the bug is visual or server-side.
 
 Money-correctness and RBAC bugs (a permission that doesn't actually gate

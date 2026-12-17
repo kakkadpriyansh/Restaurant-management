@@ -20,17 +20,7 @@ Restaurant management software by [PRNexGen.in](https://prnexgen.in/): billing, 
 
 NestJS, Prisma and PostgreSQL for the backend. Next.js, React and Tailwind CSS for the web app. pnpm workspaces and Turborepo.
 
-## Run it with Docker
-
-```bash
-cp .env.example .env     # set POSTGRES_PASSWORD and JWT_SECRET
-docker compose up -d --build
-docker exec nodedr-restaurant-backend cat /data/state/setup-token
-```
-
-Open http://localhost:1995/signup and enter the setup token to create the restaurant.
-
-## Run it for development
+## Run it
 
 You need Node 22 or newer, pnpm and a PostgreSQL database.
 
@@ -42,6 +32,8 @@ cd apps/backend && pnpm exec prisma migrate deploy && cd ../..
 pnpm --filter @nodedr-restaurant/backend dev       # terminal 1, port 4001
 pnpm --filter web exec next dev -p 1995            # terminal 2, port 1995
 ```
+
+Then open http://localhost:1995. On a new database, create the restaurant at `/signup`; see [first-run setup](docs/FIRST-RUN-SETUP.md) for the setup token.
 
 ## Load the vegetarian menu
 

@@ -13,14 +13,12 @@ Hiding a button or adding `noindex` does **not** secure a server. The enforcemen
 `noindex` are layered on top.
 
 ## First-time setup (owner)
-1. Install (Docker `install.sh`, CasaOS, Ubuntu/Debian `.deb`, Windows MSIX).
+1. Install (from source, see the [README](../README.md#run-it), or Windows MSIX).
 2. Open `/signup`. It asks for a **setup token** that only the server operator can read:
 
 | Platform | Where the token is |
 |---|---|
-| `install.sh` (Docker) | printed at the end of the install; also `docker compose logs backend` or `docker exec nodedr-restaurant-backend cat /data/state/setup-token` |
-| CasaOS / ZimaOS | backend container **Logs** (the `FIRST-RUN SETUP TOKEN` box) or `/DATA/AppData/nodedr-restaurant-pos/state/setup-token` |
-| Ubuntu/Debian `.deb` | `sudo docker exec nodedr-orderrestro-backend cat /data/state/setup-token` |
+| From source | the backend log (the `FIRST-RUN SETUP TOKEN` box), or the `setup-token` file next to the file set in `JWT_SECRET_STATE_FILE` |
 | Windows MSIX | `setup-token.txt` in the OrderRestro data folder, next to `backend.env` (**not verified on a real Windows machine yet**) |
 
 3. Enter the restaurant, owner and token. The token file is deleted and the first-run flow is closed permanently.

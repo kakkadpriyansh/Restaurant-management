@@ -65,7 +65,7 @@ export class AiService {
       this.logger.warn('No AI API key found in config or process.env');
       return {
         role: 'assistant',
-        text: '⚠️ **No AI Key Detected**: Please ensure `GEMINI_API_KEY` is present in your root `.env` and restart the backend container (`docker compose up -d backend`).',
+        text: '⚠️ **No AI Key Detected**: Please ensure `GEMINI_API_KEY` is present in `apps/backend/.env` and restart the backend.',
       };
     }
 

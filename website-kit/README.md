@@ -59,8 +59,6 @@ node scripts/seed-menu.mjs sample-menu.json      # then edit it, or replace it w
 npm install && npm run build && npm start
 ```
 
-Docker: `docker compose up -d --build` in the template folder.
-
 ## Licence and honesty notes
 
 The privacy and terms pages in the templates are placeholders, not legal advice. The bundled photos are placeholders. Replace both before launch.

@@ -8,7 +8,7 @@ Next.js 16 café website with takeaway ordering through [OrderRestro](https://or
 - Load the sample menu into OrderRestro: `node ../scripts/seed-menu.mjs sample-menu.json`.
 
 ```bash
-npm install && npm run build && npm start      # or: docker compose up -d --build
+npm install && npm run build && npm start
 ```
 
 Full walk-through for an AI agent: [`../../PROMPT.md`](../../PROMPT.md).

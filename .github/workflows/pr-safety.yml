@@ -43,7 +43,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set -u
-          hits=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" | grep -E '^(\.github/|updater/|install\.sh$|docker-compose\.yml$|packaging/|windows/msix/|scripts/|casaos/|apps/backend/prisma/migrations/)|(^|/)(package\.json|pnpm-lock\.yaml|package-lock\.json|Dockerfile[^/]*)$' || true)
+          hits=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" | grep -E '^(\.github/|windows/msix/|scripts/|apps/backend/prisma/migrations/)|(^|/)(package\.json|pnpm-lock\.yaml|package-lock\.json)$' || true)
           if [ -n "$hits" ]; then
             while IFS= read -r f; do echo "::warning file=$f::Sensitive path: needs a careful maintainer review before merge"; done <<< "$hits"
             { echo "### Sensitive files changed"; echo; echo "$hits" | sed 's/^/- `/;s/$/`/'; } >> "$GITHUB_STEP_SUMMARY"

@@ -3608,7 +3608,7 @@
   "≈ {money} at average cost": "≈ {money} al costo medio",
   "○ Off shift": "○ Fuori turno",
   "● On shift": "● In turno",
-  "⚠️ **AI Service Notice**: {errMsg}. If you are running Docker, ensure backend has `GEMINI_API_KEY` passed in `docker-compose.yml` and restart with `docker compose up -d backend`.": "⚠️ **Avviso del servizio di IA**: {errMsg}. Se usi Docker, verifica che `docker-compose.yml` passi `GEMINI_API_KEY` al backend e riavvialo con `docker compose up -d backend`.",
+  "⚠️ **AI Service Notice**: {errMsg}. Check that `GEMINI_API_KEY` is set in `apps/backend/.env`, then restart the backend.": "⚠️ **Avviso del servizio di IA**: {errMsg}. Verifica che `GEMINI_API_KEY` sia impostata in `apps/backend/.env`, poi riavvia il backend.",
   "⚠️ **Action Rejected by Database**\n\n{errorText}": "⚠️ **Azione rifiutata dal database**\n\n{errorText}",
   "⚠️ **Database Synchronization Error**: Could not complete write operation. Please check your network and session.": "⚠️ **Errore di sincronizzazione del database**: impossibile completare la scrittura. Verifica la connessione di rete e la sessione.",
   "⚠️ Add at least one ingredient line so recipe stock is deducted when ordered.": "⚠️ Aggiungi almeno una riga con un ingrediente affinché gli ingredienti della ricetta vengano scaricati dal magazzino al momento dell’ordine.",

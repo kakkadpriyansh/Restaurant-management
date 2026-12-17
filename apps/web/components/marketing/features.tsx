@@ -58,7 +58,7 @@ const features = [
     icon: GitBranch,
     title: "Open source, no lock-in",
     description:
-      "AGPL-3.0 licensed. Self-host on Docker, CasaOS/ZimaOS, or a Windows client — your data never has to leave your building.",
+      "AGPL-3.0 licensed. Self-host on your own server or a Windows PC — your data never has to leave your building.",
   },
   {
     icon: Plug,

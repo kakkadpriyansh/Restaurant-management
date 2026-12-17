@@ -663,7 +663,7 @@ export default function AskAssistantPage() {
             },
             {
               type: "text",
-              text: translate("⚠️ **AI Service Notice**: {errMsg}. If you are running Docker, ensure backend has `GEMINI_API_KEY` passed in `docker-compose.yml` and restart with `docker compose up -d backend`.", { errMsg }),
+              text: translate("⚠️ **AI Service Notice**: {errMsg}. Check that `GEMINI_API_KEY` is set in `apps/backend/.env`, then restart the backend.", { errMsg }),
             },
           ],
         });

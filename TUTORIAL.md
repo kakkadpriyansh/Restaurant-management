@@ -8,23 +8,11 @@ Get from zero to your first UPI-paid order in about ten minutes, then set up sta
 
 ## 1. Start the app
 
-You need a machine that stays on in the restaurant (a mini PC, an old laptop, a NAS or a VPS) with Docker. The database is created for you on first start.
+You need a machine that stays on in the restaurant (a mini PC, an old laptop or a VPS) with Node 22 or newer, pnpm and a PostgreSQL database. Follow [Run it](./README.md#run-it) in the README.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/Raktim94/nodedr-restaurant-pos/master/scripts/quickstart.sh | bash
-```
+Open `http://<that machine's IP>:1995` from any till or tablet on the same network.
 
-Or from a clone:
-
-```bash
-git clone https://github.com/Raktim94/nodedr-restaurant-pos.git
-cd nodedr-restaurant-pos
-./install.sh
-```
-
-Open `http://<that machine's IP>:1995` from any till or tablet on the same network. On Windows use `quickstart.ps1`. On **CasaOS / ZimaOS**, install from the compose manifest in [`casaos/`](./casaos/README.md); pre-built amd64 and arm64 images are published, so nothing is compiled.
-
-> Using it over HTTPS (a tunnel or reverse proxy)? Set `COOKIE_SECURE=true` in `.env`, or login will appear to succeed and then fail with "Unauthorized".
+> Using it over HTTPS (a tunnel or reverse proxy)? Set `COOKIE_SECURE=true` in `apps/backend/.env`, or login will appear to succeed and then fail with "Unauthorized".
 
 ## 2. Sign in and set up
 
